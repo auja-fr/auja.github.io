@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff4f6">
+    <meta name="description" content="A little corner of the internet. Find me on Instagram and Letterboxd.">
+    <title>auja — links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      (() => {
+        const saved = localStorage.getItem("theme-preference");
+        const preference = ["system", "light", "dark"].includes(saved) ? saved : "system";
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = preference === "system" ? systemTheme : preference;
+      })();
+    </script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="language-picker">
+          <span class="language-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9m0-18c-2.4 2.4-3.6 5.4-3.6 9s1.2 6.6 3.6 9"></path>
+            </svg>
+          </span>
+          <select class="language-select" id="language-select" aria-label="Language"></select>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: system">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">◐</span>
+          <span id="theme-label">System</span>
+        </button>
+      </header>
+
+      <main id="home">
+        <section class="profile" aria-labelledby="profile-name">
+          <div class="avatar" id="avatar" role="img"></div>
+          <p class="eyebrow" id="profile-location"></p>
+          <h1 id="profile-name"></h1>
+          <p class="handle" id="profile-handle"></p>
+          <p class="bio" id="profile-bio"></p>
+        </section>
+
+        <section class="links-section" aria-labelledby="links-heading">
+          <div class="section-heading">
+            <h2 id="links-heading">Find me around</h2>
+          </div>
+          <nav class="link-list" id="link-list" aria-label="My links"></nav>
+        </section>
+
+        <footer class="footer">
+          <span id="footer-note"></span>
+          <span class="footer-heart" aria-hidden="true">♥</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
