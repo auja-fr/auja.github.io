@@ -34,5 +34,17 @@ export const siteConfig = {
       url: "https://letterboxd.com/auja/",
       icon: "L",
     },
+    {
+      label: "Newgrain",
+      description: {
+        en: "My analog pictures",
+        fr: "Mes photos argentiques",
+        ar: "أصوري الفوتوغرافية على film",
+        nl: "Mijn analoge foto's",
+        es: "Mis fotos analógicas",
+      },
+      url: "https://www.newgrain.app/auja",
+      icon: "N",
+    },
   ],
 };
