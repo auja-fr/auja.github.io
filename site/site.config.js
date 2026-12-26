@@ -45,6 +45,8 @@ export const siteConfig = {
       },
       url: "https://www.newgrain.app/auja",
       icon: "N",
+      favicon: "https://www.newgrain.app/icon-192x192.png",
+      featured: true,
     },
   ],
 };
